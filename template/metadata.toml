@@ -12,10 +12,11 @@ before_entry_description_skip = "0pt"
 
 [layout.header]
 # Optional values: left, center, right
+# Ignored when the profile photo is shown: the header is then left-aligned.
 header_align = "center"
 
  # Decide if you want to display profile photo or not
-display_profile_photo = true
+display_profile_photo = false
 profile_photo_path = "template/src/avatar.png"
 
 [layout.entry]

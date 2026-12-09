@@ -17,7 +17,9 @@
 #let _cvHeader(metadata, headerFont, regularColors, awesomeColors) = {
   // Parameters
   let hasPhoto = metadata.layout.header.display_profile_photo
-  let align = eval(metadata.layout.header.header_align)
+  // A centred name beside a right-hand photo sits off-centre on the page,
+  // so a photo forces the name and contacts to the left.
+  let align = if hasPhoto { left } else { eval(metadata.layout.header.header_align) }
   let if_inject_ai_prompt = metadata.inject.inject_ai_prompt
   let if_inject_keywords = metadata.inject.inject_keywords
   let keywords_list = metadata.inject.injected_keywords_list
@@ -143,7 +145,7 @@
     inset: 0pt,
     stroke: none,
     column-gutter: 15pt,
-    align: align + horizon,
+    align: (x, _) => (if x == 0 { align } else { right }) + horizon,
     {
       leftComp
     },
